@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>Лаборатори №14</title>
+</head>
+<body onload="achaalahUed()">
+  <p id="loadText"></p>
+  
+  <hr>
+
+  <h3>1-р даалгавар</h3>
+  <input type="text" id="utgaInput" placeholder="Бичээд Enter дар" onkeydown="enterDarah(event)">
+  <br><br>
+  <div id="golBox" style="
+    border: 2px solid black; 
+    padding: 15px; 
+    width: 180px; 
+    margin: 20px; 
+    text-align: center;">Core</div>
+  <hr>
+
+  <h3>2 ба 4-р даалгавар</h3>
+  <div id="medeelelDiv" style="border: 2px solid blue; width: 400px; height: 125px; padding: 10px;text-align:center; justify-content: center;">
+    Нэр: Минжин<br>
+    Мэргэжил: Программ хангамж<br>
+    Хичээл: Алгоритмын үндэс
+  </div>
+  <br>
+  <button onclick="hemjeeUurchluh()">Жижигсгэх / Томруулах</button>
+
+  <script>
+ 
+    function achaalahUed() {
+      alert("хуудас ачааллаж байна");
+      document.getElementById("loadText").innerHTML = "хуудас ачааллаж байна";
+    }
+
+    function enterDarah(event) {
+      if (event.key === "Enter") {
+        let box = document.getElementById("golBox");
+        let text = document.getElementById("utgaInput").value;
+
+        box.insertAdjacentHTML("beforebegin", "<div>" + text + "</div>");
+        box.insertAdjacentHTML("afterbegin", "<div>" + text + "</div>");
+        box.insertAdjacentHTML("beforeend", "<div>" + text + "</div>");
+        box.insertAdjacentHTML("afterend", "<div>" + text + "</div>");
+
+        document.getElementById("utgaInput").value = "";
+      }
+    }
+
+    document.onkeydown = function (event) {
+      let div = document.getElementById("medeelelDiv");
+
+      if (event.key === "c" ) {
+        div.style.color = "blue";
+      }
+      if (event.key === "d" ) {
+        div.style.color = "green";
+      }
+      if (event.key === "g" ) {
+        div.style.backgroundColor = "red";
+        div.style.color = "white";
+      }
+    };
+
+    let urgun = 400;
+    let undur = 125;
+    let jijig = true; 
+
+    function hemjeeUurchluh() {
+      let div = document.getElementById("medeelelDiv");
+
+      if (jijig === true) {
+        urgun = urgun/2;
+        undur = undur/2;
+        jijig = false; 
+      } else {
+        urgun = urgun *2;
+        undur = undur *2;
+        jijig = true;
+      }
+
+      div.style.width = urgun + "px";
+      div.style.height = undur + "px";
+    }
+  </script>
+
+</body>
+</html>

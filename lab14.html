@@ -1,0 +1,61 @@
+<meta charset="UTF-8">
+<button id="b0" onclick="change(0)" style="width: 100px; height: 100px;">1</button>
+<button id="b1" onclick="change(1)" style="width: 100px; height: 100px;">2</button>
+<button id="b2" onclick="change(2)" style="width: 100px; height: 100px;">3</button>
+<button onclick="check()">Шалгах</button>
+<h3 id="result"></h3>
+<script>
+let colors = ["red","orange","yellow","green","cyan","blue","purple","pink","brown","gray"];
+let guess = [0, 1, 2];
+let secret = [0, 0, 0];
+
+// давхцсан байвал дахин сонгоно
+while (same(secret)) {
+  secret = [random(), random(), random()];
+}
+show();
+
+// 0-9 хүртэл санамсаргүй тоо
+function random() {
+  return Math.floor(Math.random() * 10);
+}
+// 3 тооны аль нэг нь давхцсан эсэх
+function same(a) {
+  return a[0] == a[1] || a[0] == a[2] || a[1] == a[2];
+}
+// дараагийн өнгө
+function next(i) {
+  guess[i] = guess[i] + 1;
+  if (guess[i] == 10) {
+    guess[i] = 0;
+  }
+}
+function change(i) {
+  next(i);
+  while (same(guess)) {
+    next(i);
+  }
+  show();
+}
+// товчнуудыг будах
+function show() {
+  for (let i = 0; i < 3; i = i + 1) {
+    document.getElementById("b" + i).style.background = colors[guess[i]];
+  }
+}
+function check() {
+  let correct = 0;
+  let wrong = 0;
+  for (let i = 0; i < 3; i = i + 1) {
+    if (guess[i] == secret[i]) {
+      correct = correct + 1;
+    } else if (guess[i] == secret[0] || guess[i] == secret[1] || guess[i] == secret[2]) {
+      wrong = wrong + 1;
+    }
+  }
+  document.getElementById("result").innerHTML = "Байрандаа: " + correct + ", Байр буруу: " + wrong;
+  if (correct == 3) {
+    document.getElementById("result").innerHTML = "Та яллаа!";
+  }
+}
+</script>
